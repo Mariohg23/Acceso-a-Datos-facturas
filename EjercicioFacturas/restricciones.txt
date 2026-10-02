@@ -1,0 +1,5 @@
+5 numeros para la factura
+9 para el cif
+20 para el nombre cliente
+7 para el importe
+8 para la fecha
