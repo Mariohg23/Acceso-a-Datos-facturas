@@ -30,26 +30,23 @@ public class cargar implements ActionListener {
 		            FileReader fr = new FileReader(path);
 		            
 		            BufferedReader br = new BufferedReader(fr);
+		            //C:\Users\mario\OneDrive\Escritorio\workspace\AccesoDatos\ProyFacturas\Acceso-a-Datos-facturas\files\facturas_originales.txt
 		            // C:\Users\alumnofp\workspace\accesoDatos\ejercicioFacturas\files\facturas_originales.txt
 		            String linea;
-		            
-		            
+		            		            
 		            while ((linea = br.readLine()) != null) {
 		            	
 		            	try {
-		                
-		                System.out.println("Acabo de leer esta línea completa: " + linea);
-		                String facturaFormateada = "* * *Factura: " + linea.substring(0, 5) + " | Cliente: "
-		                + linea.substring(14, 34).trim() + " | Cif: " + linea.substring(5, 14) +
-		                " | Importe: " + linea.substring(34, 41) + " Fecha Fact.: " + linea.substring(41, 49)
-		                + "* * *";
-		                
-		                ventana.areaText.append(facturaFormateada + "\n");
+		            		
+		            		ventana.facturas.add(linea);
+
 		            	} catch (StringIndexOutOfBoundsException exc) {
 		            		JOptionPane.showMessageDialog(ventana, "Archivo dañado, no se pueden leer las fcaturas.");
 		            	}
 		                
 		            }
+		            
+		            ventana.actualizarPantalla();
 		            
 		            br.close();
 		            
